@@ -1,1 +1,7 @@
 
+substitutions:
+  BOARD_ID: "nmcydc5"
+
+packages:
+  board: !include boards/nm-cyd-c5.yaml
+  base: !include base.yaml
