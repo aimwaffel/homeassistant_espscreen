@@ -9,7 +9,7 @@ packages:
   build: !include ../hardware/esp-idf.yaml
   # Hinweis: Falls im Ordner hardware/ eine flash-16mb.yaml existiert, kannst du diese nutzen;
   # flash-4mb.yaml funktioniert aber ebenfalls problemlos als Startpunkt.
-  flash: !include ../hardware/flash-4mb.yaml
+  # flash: !include ../hardware/flash-4mb.yaml
   look: !include ../looks/compact.yaml
   touch: !include ../features/resistive-touch.yaml
   backlight: !include ../features/backlight.yaml
