@@ -68,7 +68,7 @@
 - **The newer Waveshare P4 86 panel shows its picture (GitHub #437, #483).** Newer units of the Waveshare ESP32-P4-86-Panel-ETH-2RO, and of the ESP32-P4-WIFI6-Touch-LCD-4B on the same main board, carry a JD9365 display instead of the ST7703, and stayed black while their light and touch worked. New screen now asks which display controller the panel has: ST7703, as before, or JD9365, with the display settings people with such a panel shared and run. A screen you already have that stays black gets it with the line `DISPLAY_MODEL: "JD9365"` under `substitutions:` in its Override YAML, then an update. A screen that already carries that display in its Override YAML keeps working, and can take the one choice instead. This is proven by those people's screens, not yet on a panel of the project's own.
 
 - **Ethernet on the 7-inch Guition JC1060P470 (GitHub #497).** Since the BOOT key became the standby key, a screen of this board that added an `ethernet:` block in its own YAML failed to build ("GPIO35 is used by Ethernet RMII"), because Ethernet needs that pin too. The board's page in the docs now has the Ethernet block for this board with the one line that frees the pin, `binary_sensor: - id: !remove board_button`; the screen then has no standby key, and the other ways to standby stay. ESPHome accepts it on both 7-inch boards; nobody has run it on a screen with this line yet.
-- **A doorbell that wakes slowly plays live on its page (GitHub #494, from [#495](https://github.com/MaxGramser/homeassistant_espscreen/pull/495) by [@skornehl](https://github.com/skornehl)).** When a camera page opens, a camera whose first WebRTC session gave no frame within 20 seconds showed its stills and tried WebRTC again only after 60 seconds. A battery doorbell (Blink, for example) needs about 20 seconds after a ring until its first frame, and the live view opened for the ring may be over before those 60 seconds, so the page never played live. The first try again now comes after 5 seconds; later tries still wait 60 seconds.
+- **A doorbell that wakes slowly plays live on its page (GitHub #494, from [#495](https://github.com/aimwaffel/homeassistant_espscreen/pull/495) by [@skornehl](https://github.com/skornehl)).** When a camera page opens, a camera whose first WebRTC session gave no frame within 20 seconds showed its stills and tried WebRTC again only after 60 seconds. A battery doorbell (Blink, for example) needs about 20 seconds after a ring until its first frame, and the live view opened for the ring may be over before those 60 seconds, so the page never played live. The first try again now comes after 5 seconds; later tries still wait 60 seconds.
 
 - **Tessera installs on Home Assistant OS hosts where the build stopped at pip (GitHub #470).** On some Home Assistant OS installs, building the app stopped with "import: command not found" because the shell ran pip's own script as a shell file. The build now runs pip through Python itself.
 
@@ -84,7 +84,7 @@
 
 - **The overview keeps a screen's live picture when one refresh fails.** When the app did not answer one refresh, the overview went back to the editor's drawing of that screen for the rest of the visit. It now keeps the screen's own picture and asks again, and only goes back to the drawing when the firmware cannot run at all.
 
-- **The screensaver's music only on the devices you choose (GitHub #182, from [#299](https://github.com/MaxGramser/homeassistant_espscreen/pull/299) by [@Heronimonimo](https://github.com/Heronimonimo)).** A player in the drawer of Music playing that plays on more than one device, such as Spotify with its Spotify Connect devices, has a small key in its row. Choose a device there and the player shows on the screensaver only while it plays on it: the living room's screen shows Spotify while it plays on the television, not on a laptop or a phone. Nothing changes until you choose one: every player still counts wherever it plays. No new firmware is needed.
+- **The screensaver's music only on the devices you choose (GitHub #182, from [#299](https://github.com/aimwaffel/homeassistant_espscreen/pull/299) by [@Heronimonimo](https://github.com/Heronimonimo)).** A player in the drawer of Music playing that plays on more than one device, such as Spotify with its Spotify Connect devices, has a small key in its row. Choose a device there and the player shows on the screensaver only while it plays on it: the living room's screen shows Spotify while it plays on the television, not on a laptop or a phone. Nothing changes until you choose one: every player still counts wherever it plays. No new firmware is needed.
 - **The Preview says what it is doing while it starts.** The Preview of a screen could stay white for a while and say nothing, most of all the first time on a phone or a slow connection, when the screen's firmware (about 18 MB) is still downloading. It now says in the screen's place that it is loading the screen's firmware, then that it is drawing the pages, that it is still busy when that takes longer, and that the app does not answer when it does not, while it tries again by itself. When the firmware cannot start, the Preview shows the editor's drawing of the pages and says why.
 
 - **A calmer tile for a robot vacuum.** The larger vacuum tile (two rows, with its map, rooms or routines) had a header with chips, a framed box with boxes in it, a bar of cleaning modes and bordered keys. It is now laid out like a media player's tile: one line at the bottom with the robot's icon, name, battery, state and its keys, and above it the map, the rooms or the routines on one grey ground that runs to the tile's edges. Rooms are round icons, or plain names beside a map; routines are a list of names. While the robot cleans, a thin line shows how far it is. There is no Dock key while the robot is in its dock, and the cleaning mode has moved to the card that opens when you tap the tile. Beside a map, "By area" opens the card on its rooms. This needs the screen's new firmware.
@@ -189,9 +189,9 @@
 
 ## 0.4.104 (firmware 0.64.0)
 
-- **Save & send and Add tile work on a phone again.** With an AI connected for Layoutbot, a tap anywhere in the bar at the bottom of the phone editor opened Layoutbot's chat instead: an invisible part of its key lay over the whole bar. Each key in the bar is its own again. ([#471](https://github.com/MaxGramser/homeassistant_espscreen/issues/471), [#438](https://github.com/MaxGramser/homeassistant_espscreen/issues/438))
+- **Save & send and Add tile work on a phone again.** With an AI connected for Layoutbot, a tap anywhere in the bar at the bottom of the phone editor opened Layoutbot's chat instead: an invisible part of its key lay over the whole bar. Each key in the bar is its own again. ([#471](https://github.com/aimwaffel/homeassistant_espscreen/issues/471), [#438](https://github.com/aimwaffel/homeassistant_espscreen/issues/438))
 
-- **A message no longer keeps Layoutbot's chat open on a phone.** A message such as "Settings added" with Undo lay over the key that closes the chat for as long as it showed. The chat now starts under the place of such a message, and a tap on a message sends it away. ([#471](https://github.com/MaxGramser/homeassistant_espscreen/issues/471))
+- **A message no longer keeps Layoutbot's chat open on a phone.** A message such as "Settings added" with Undo lay over the key that closes the chat for as long as it showed. The chat now starts under the place of such a message, and a tap on a message sends it away. ([#471](https://github.com/aimwaffel/homeassistant_espscreen/issues/471))
 
 - **Set several tiles at once.** Choose tiles together (⌘ or Shift and a click, or drag a band over them) and the panel on the right now shows the settings they share: what a tap does, the controls on the tile, the small slider, the second line, the icon and the colour. One pick sets it on all of them and is one step of undo; where the tiles differ it says Mixed. Three blinds of the same kind share everything a blind can be set to, and tiles of different kinds what every tile has.
 
@@ -207,9 +207,9 @@
 
 - **An alert that arrives in standby no longer darkens the page behind it too much.** On the boards that dim the page on the glass itself (the larger ones, such as the Guition 10.1), the page behind an alert's card came out darker when the alert woke the screen from standby than when the screen was already lit, most visibly in the light look. Both now look the same. New firmware.
 
-- **The right colours on the Guition 5-inch JC8048W550C_I.** Red and blue were swapped (a yellow lamp showed blue). The board now uses ESPHome's own model for this panel, which owners of the board confirmed shows the right colours; an Override YAML that fixed it by hand can go. New firmware. ([#243](https://github.com/MaxGramser/homeassistant_espscreen/issues/243))
+- **The right colours on the Guition 5-inch JC8048W550C_I.** Red and blue were swapped (a yellow lamp showed blue). The board now uses ESPHome's own model for this panel, which owners of the board confirmed shows the right colours; an Override YAML that fixed it by hand can go. New firmware. ([#243](https://github.com/aimwaffel/homeassistant_espscreen/issues/243))
 
-- **The M5Stack Tab5 dims over the whole range and goes dark at 0 %.** Its backlight barely changed below about 65 % and stayed lit at 0 %. It now runs at the frequency owners of the board measured to dim fully, and 0 % switches it off. New firmware. ([#442](https://github.com/MaxGramser/homeassistant_espscreen/issues/442))
+- **The M5Stack Tab5 dims over the whole range and goes dark at 0 %.** Its backlight barely changed below about 65 % and stayed lit at 0 %. It now runs at the frequency owners of the board measured to dim fully, and 0 % switches it off. New firmware. ([#442](https://github.com/aimwaffel/homeassistant_espscreen/issues/442))
 
 - **A plugin's README shows its pictures.** The pictures in a plugin's README (its examples, a screenshot) showed as empty frames with their words in the plugin's details, as the editor shows no picture from another address. The app now fetches them from the plugin's own folder at its commit and serves them, as it does the plugin's picture on the Plugins page (GitHub #450).
 
@@ -217,23 +217,23 @@
 
 - **Notices with two choices read well on a phone.** "Another editor saved changes" and "the screen's grid changed" put their words on full lines and their keys under them, instead of one word a line.
 
-- **A clearer word when a change of grid cannot be saved.** It now says what to do: save the screen once on the grid it has, then change the grid. ([#355](https://github.com/MaxGramser/homeassistant_espscreen/issues/355))
+- **A clearer word when a change of grid cannot be saved.** It now says what to do: save the screen once on the grid it has, then change the grid. ([#355](https://github.com/aimwaffel/homeassistant_espscreen/issues/355))
 
 - **The Claude skill when the app runs on its own.** As with the video integration, an app without Home Assistant beside it no longer offers to install the skill into a folder Home Assistant never reads; the download for claude.ai stays.
 
-- **Saving for a screen that is off.** Saving the tiles of a screen that was off or away said "Install screen firmware 0.58.0 or newer first" for a screen that had a newer firmware long ago. The app now keeps what the screen said it can do while it is away, and the save waits for the screen as it should. ([#452](https://github.com/MaxGramser/homeassistant_espscreen/issues/452))
+- **Saving for a screen that is off.** Saving the tiles of a screen that was off or away said "Install screen firmware 0.58.0 or newer first" for a screen that had a newer firmware long ago. The app now keeps what the screen said it can do while it is away, and the save waits for the screen as it should. ([#452](https://github.com/aimwaffel/homeassistant_espscreen/issues/452))
 
-- **Video in Home Assistant when the app runs on its own.** An app in Docker without Home Assistant beside it no longer writes the video integration into a folder Home Assistant never reads. It offers the integration as a download instead, to unpack in Home Assistant's configuration folder. ([#357](https://github.com/MaxGramser/homeassistant_espscreen/issues/357))
+- **Video in Home Assistant when the app runs on its own.** An app in Docker without Home Assistant beside it no longer writes the video integration into a folder Home Assistant never reads. It offers the integration as a download instead, to unpack in Home Assistant's configuration folder. ([#357](https://github.com/aimwaffel/homeassistant_espscreen/issues/357))
 
 - **A plugin's tile looks in the editor as it does on the screen.** The page editor used to show a striped placeholder for a plugin's tile, because only the plugin knows what it draws. The editor's firmware preview now runs the plugin's own code: the tile is drawn by the plugin itself, with your options and its live data, at the size you give it and for your board, in light and dark. Change an option and the tile follows at once, before anything is saved or built. It works in the page editor, in Preview and on the overview, and in the library, where a plugin's tile stands at each size it can be with the plugin's own example, for the plugins that have a preview module; the others keep the placeholder. Nothing of this is built or drawn on the computer the app runs on: the browser draws, and the cards of your last visit show at once while it starts. The preview the editor loads grew from 15.5 MB to 17.4 MB; a browser keeps it after the first load, so that is paid once per update of the app.
 
-- **The temperature line of the week stands under the right day.** With a forecast that starts tomorrow, as Buienradar's does in the evening, the line of today's hours was drawn under tomorrow's column. The week now counts from its own first day. New firmware. ([#280](https://github.com/MaxGramser/homeassistant_espscreen/issues/280))
+- **The temperature line of the week stands under the right day.** With a forecast that starts tomorrow, as Buienradar's does in the evening, the line of today's hours was drawn under tomorrow's column. The week now counts from its own first day. New firmware. ([#280](https://github.com/aimwaffel/homeassistant_espscreen/issues/280))
 
-- **Pictures of other pages no longer push each other out.** A screen with little room for pictures and a large picture on each of two other pages fetched both again and again while it was awake. A picture for a page out of sight now only takes room that is free and never makes another picture go; one that does not fit comes when you open its page. New firmware. ([#415](https://github.com/MaxGramser/homeassistant_espscreen/issues/415))
+- **Pictures of other pages no longer push each other out.** A screen with little room for pictures and a large picture on each of two other pages fetched both again and again while it was awake. A picture for a page out of sight now only takes room that is free and never makes another picture go; one that does not fit comes when you open its page. New firmware. ([#415](https://github.com/aimwaffel/homeassistant_espscreen/issues/415))
 
-- **A light group that only dims opens its lamps too.** The card of a light group without colours now has the lamps key beside its power key, as the colour card has, so every lamp of such a group can be reached from the screen. New firmware. ([#458](https://github.com/MaxGramser/homeassistant_espscreen/issues/458))
+- **A light group that only dims opens its lamps too.** The card of a light group without colours now has the lamps key beside its power key, as the colour card has, so every lamp of such a group can be reached from the screen. New firmware. ([#458](https://github.com/aimwaffel/homeassistant_espscreen/issues/458))
 
-- **A thermostat on another page shows its new mode's colour.** A thermostat that went from Auto to Heat, or a lamp that changed colour, while its page was out of sight came back in its old colour. It now comes back in the colour it has. New firmware. ([#349](https://github.com/MaxGramser/homeassistant_espscreen/issues/349))
+- **A thermostat on another page shows its new mode's colour.** A thermostat that went from Auto to Heat, or a lamp that changed colour, while its page was out of sight came back in its old colour. It now comes back in the colour it has. New firmware. ([#349](https://github.com/aimwaffel/homeassistant_espscreen/issues/349))
 
 - **New screen finishes what it starts.** When the board on the cable is already one of your screens, "Install it again" now installs it right there: the same cable, that screen's own firmware built for the chip on the cable, without wiping its settings or its calibration, and the same steps until it is back in Home Assistant. It used to send you to Firmware & USB with another screen picked. While it installs from this browser, it no longer says you can close the window: the page itself puts the software on the screen, so it asks you to keep it open until that is done.
 
@@ -243,13 +243,13 @@
 
 - **A device's settings and diagnostics are tucked away.** Entities Home Assistant files under Configuration or Diagnostic (a lamp's power-on behaviour, a signal strength) and the ones hidden there now stand folded under "extras" below each room in the library, so the lights, switches and sensors you use come first. They can still be found and added.
 
-- **The screensaver stays up with "Back to page 1 on standby".** With that setting on, a screensaver that shows a camera or what plays opened and closed again right away, leaving the dimmed tiles of page 1. The screen now goes to page 1 first and then opens its screensaver. New firmware. ([#457](https://github.com/MaxGramser/homeassistant_espscreen/issues/457))
+- **The screensaver stays up with "Back to page 1 on standby".** With that setting on, a screensaver that shows a camera or what plays opened and closed again right away, leaving the dimmed tiles of page 1. The screen now goes to page 1 first and then opens its screensaver. New firmware. ([#457](https://github.com/aimwaffel/homeassistant_espscreen/issues/457))
 
-- **The app keeps up with a very large Home Assistant.** The app now follows Home Assistant's states the way Home Assistant's own pages do: one compact list when it connects, and after that only what changed, down to the one attribute. A home with thousands of entities, or with a few very large ones (sports scores, network integrations), no longer keeps the app on "Reconnecting to Home Assistant", and Home Assistant no longer sends such an entity whole on every change. A link that stops answering is made again by itself. ([#315](https://github.com/MaxGramser/homeassistant_espscreen/issues/315), [#392](https://github.com/MaxGramser/homeassistant_espscreen/issues/392), [#399](https://github.com/MaxGramser/homeassistant_espscreen/issues/399))
+- **The app keeps up with a very large Home Assistant.** The app now follows Home Assistant's states the way Home Assistant's own pages do: one compact list when it connects, and after that only what changed, down to the one attribute. A home with thousands of entities, or with a few very large ones (sports scores, network integrations), no longer keeps the app on "Reconnecting to Home Assistant", and Home Assistant no longer sends such an entity whole on every change. A link that stops answering is made again by itself. ([#315](https://github.com/aimwaffel/homeassistant_espscreen/issues/315), [#392](https://github.com/aimwaffel/homeassistant_espscreen/issues/392), [#399](https://github.com/aimwaffel/homeassistant_espscreen/issues/399))
 
-- **Pictures in a Lyrion or Squeezebox library.** The folders and albums of a Lyrion Music Server show their pictures again. ([#456](https://github.com/MaxGramser/homeassistant_espscreen/issues/456))
+- **Pictures in a Lyrion or Squeezebox library.** The folders and albums of a Lyrion Music Server show their pictures again. ([#456](https://github.com/aimwaffel/homeassistant_espscreen/issues/456))
 
-- **A crash in a troubleshooting report is read again.** The report finds the screen's own build to turn a crash into file names and lines, on every board. ([#463](https://github.com/MaxGramser/homeassistant_espscreen/issues/463))
+- **A crash in a troubleshooting report is read again.** The report finds the screen's own build to turn a crash into file names and lines, on every board. ([#463](https://github.com/aimwaffel/homeassistant_espscreen/issues/463))
 
 - **Plugins get the large clock digits.** A plugin can now draw its time in the same large digits Tessera's own flip clock and bedside clock use, up to as large as the page, without bringing a font of its own, so it costs no extra space on the screen. New firmware, plugin API 0.29.
 
@@ -712,44 +712,44 @@
   revision 4.0, with Waveshare's CH32V003 expander, 480 x 480 glass, GT911 touch and a dimmable backlight. Its board
   file is the one Simismin ran on such a board ([wish 117](https://tessera-maxgramser.on-forge.com/wishlist/117)),
   brought in by [@PedanticAvenger](https://github.com/PedanticAvenger)
-  ([#275](https://github.com/MaxGramser/homeassistant_espscreen/pull/275)), who ran it with Home Assistant, rotation
+  ([#275](https://github.com/aimwaffel/homeassistant_espscreen/pull/275)), who ran it with Home Assistant, rotation
   and touch; [@leonardospina](https://github.com/leonardospina) ran the same board with a board file of their own
-  ([#213](https://github.com/MaxGramser/homeassistant_espscreen/pull/213)). Earlier revisions of the same name have
+  ([#213](https://github.com/aimwaffel/homeassistant_espscreen/pull/213)). Earlier revisions of the same name have
   another expander and are not supported. Choose it under New screen.
 - **A new board, experimental: the Seeed SenseCAP Indicator D1 series with the GX panel**, 3.95-inch 480 x 480 glass
   with FT6336U touch and a dimmable backlight on its ESP32-S3. The D1, D1S, D1L and D1Pro share that side of the board;
   the RP2040, its sensors and the LoRa radio stay as they are. Run on a D1L by
-  [@sillevl](https://github.com/sillevl) ([#277](https://github.com/MaxGramser/homeassistant_espscreen/pull/277)), who
+  [@sillevl](https://github.com/sillevl) ([#277](https://github.com/aimwaffel/homeassistant_espscreen/pull/277)), who
   checked touch, rotation, brightness, standby and a cold start. The DX panel is not covered. Choose it under New
   screen.
 - **A new board, experimental: the Freenove FNK0104S**, a 4-inch ESP32-S3 board with 480 x 320 ST7796 glass over SPI,
   FT6336 touch and a dimmable backlight. Run by [@bwalshin](https://github.com/bwalshin)
-  ([#285](https://github.com/MaxGramser/homeassistant_espscreen/pull/285)), who checked its colours and the touch in the
+  ([#285](https://github.com/aimwaffel/homeassistant_espscreen/pull/285)), who checked its colours and the touch in the
   middle and the corners. Choose it under New screen.
 - **A new board, experimental: the Wireless-Tag WT32-SC01 Plus**, a 3.5-inch ESP32-S3 board with 480 x 320 glass on an
   8-bit bus, FT6336U touch and a dimmable backlight. Run by [@cjd](https://github.com/cjd)
-  ([#238](https://github.com/MaxGramser/homeassistant_espscreen/pull/238)), who checked touch, colours, dimming and
+  ([#238](https://github.com/aimwaffel/homeassistant_espscreen/pull/238)), who checked touch, colours, dimming and
   standby, and by [@wiktorschmidt](https://github.com/wiktorschmidt). Choose it under New screen, as WT32.
 - **A new board, experimental: the Waveshare ESP32-P4-WIFI6-Touch-LCD-7B**, the 7-inch ESP32-P4 board with 1024 x 600
   MIPI-DSI glass, GT911 touch and a dimmable backlight, built for the rev3 silicon Waveshare ships now (a board with the
   earlier silicon needs one line of Override YAML). Run by [@tomvanoosterwyck](https://github.com/tomvanoosterwyck)
-  ([#271](https://github.com/MaxGramser/homeassistant_espscreen/pull/271)), who checked the picture, touch, brightness,
+  ([#271](https://github.com/aimwaffel/homeassistant_espscreen/pull/271)), who checked the picture, touch, brightness,
   standby and the wake. Its speaker and microphones are in use too (the first entry here). Choose it under New screen.
 - **A new board, experimental: the Waveshare ESP32-P4-WIFI6-Touch-LCD-7**, the 7-inch ESP32-P4 board with 1280 x 720
   MIPI-DSI glass, GT911 touch and a dimmable backlight, built for the earlier ESP32-P4 silicon (a board with rev3 needs
   one line of Override YAML). Run by [@Nulifier](https://github.com/Nulifier)
-  ([#274](https://github.com/MaxGramser/homeassistant_espscreen/pull/274)), who checked the picture, rotation, touch,
+  ([#274](https://github.com/aimwaffel/homeassistant_espscreen/pull/274)), who checked the picture, rotation, touch,
   the backlight and Wi-Fi. Its speaker and microphones are in use too (the first entry here). Choose it under New
   screen.
 - **A new board, experimental: the Waveshare ESP32-P4-WIFI6-Touch-LCD-10.1**, the 10.1-inch board of the same series,
   with 1280 x 800 MIPI-DSI glass, GT911 touch and a dimmable backlight, on the earlier ESP32-P4 silicon. Its display,
   touch and backlight are those of a configuration Amazingwun runs on the board
   ([wish 125](https://tessera-maxgramser.on-forge.com/wishlist/125)), in a board file by
-  [@icodeforyou](https://github.com/icodeforyou) ([#281](https://github.com/MaxGramser/homeassistant_espscreen/pull/281)).
+  [@icodeforyou](https://github.com/icodeforyou) ([#281](https://github.com/aimwaffel/homeassistant_espscreen/pull/281)).
   This board file itself has not been run on one yet. Its speaker and microphones are in use too (the first entry here).
   Choose it under New screen.
 - **Dev in Docker.** A Docker install can try what comes with the next release: the image
-  `ghcr.io/maxgramser/homeassistant_espscreen:dev` is the dev app, as the repository URL with `#dev` is in Home
+  `ghcr.io/aimwaffel/homeassistant_espscreen:dev` is the dev app, as the repository URL with `#dev` is in Home
   Assistant. Its screens build from dev, its Plugins page lists the plugins that wait for the next release, and each
   screen can be reinstalled from dev. Set `SCREEN_CHANNEL` to `main` to point the screens back at main
   (docs/DOCKER.md, "Testing dev").
@@ -1333,7 +1333,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
   touch, a dimmable backlight and Wi-Fi through its ESP32-C6, as a new board in New screen. Its relays, Ethernet and
   audio are not configured. New screen now gives a board with another chip or resolution its own card, so this one
   stands apart from the Waveshare 4B. Thanks to @woozer, who made it work on the panel
-  ([#142](https://github.com/MaxGramser/homeassistant_espscreen/pull/142)).
+  ([#142](https://github.com/aimwaffel/homeassistant_espscreen/pull/142)).
 - **Room on the 4 MB boards.** The bedside clock on a Hosyond 4-inch draws its time with the large digits the screen
   already has, a little smaller than before, which frees about 40 KB of its nearly full flash. The CYD already did so.
 - **The energy card adds up, and always shows the battery's charge.** What no device measures now has a grey circle
@@ -1395,7 +1395,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
   follow the finger, and letting go turns the lamp on at that level as before.
 - **A picture on a tile in the editor keeps its rounded bottom corners.** The shade under a camera or favourite name
   had an invalid corner rule, and some browsers let a picture overflow the tile's corners.
-- **A new track without a flash on the media card** ([#177](https://github.com/MaxGramser/homeassistant_espscreen/issues/177)).
+- **A new track without a flash on the media card** ([#177](https://github.com/aimwaffel/homeassistant_espscreen/issues/177)).
   The card changes its words and its bar at once, and its cover and colour together, in one go, once the new cover is
   here. Until then it keeps the cover and colour of the track before. Before, the card was drawn again on a black
   ground with an empty square, and once more when the new colour came, so the keys and the bar flashed and the cover
@@ -1462,7 +1462,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 
 ## 0.4.82 (firmware 0.51.0)
 
-- **No more "999 %" right after a screen starts** ([#169](https://github.com/MaxGramser/homeassistant_espscreen/issues/169)).
+- **No more "999 %" right after a screen starts** ([#169](https://github.com/aimwaffel/homeassistant_espscreen/issues/169)).
   A screen measures how much memory it has for tiles, and it used to take its first measurement the moment Tessera said
   hello, before its tiles were there. That minute is the busiest one: Home Assistant sends every state at once and the
   cards are built, so the screen has some 25 KB less than a minute later. The screen reports the lowest of its last five
@@ -1619,7 +1619,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 
 ## 0.4.75 (firmware 0.45.0)
 
-- **A Big number card's number stays inside its card in the editor** ([#167](https://github.com/MaxGramser/homeassistant_espscreen/issues/167)).
+- **A Big number card's number stays inside its card in the editor** ([#167](https://github.com/aimwaffel/homeassistant_espscreen/issues/167)).
   The editor drew a page in sizes of its own: a frame of 10 pixels, gaps of 8 and a page bar of 24, on every board.
   On a 4-inch Guition with three rows and more than one page that left a card 65 pixels high where the screen's card,
   at the editor's scale, is 73, and a Big number card stacked its icon, its name and its number in sizes of its own
@@ -1727,7 +1727,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 ## 0.4.70 (firmware 0.43.0)
 
 - **The weather card's full view keeps its own text sizes**
-  ([#52](https://github.com/MaxGramser/homeassistant_espscreen/issues/52)). The card borrowed its small text from the
+  ([#52](https://github.com/aimwaffel/homeassistant_espscreen/issues/52)). The card borrowed its small text from the
   first tile on the page, in whatever size that tile showed at the moment. With a large value there (a sensor shown as
   Large value), the hours, the conditions, the rain and the low temperatures came out twice as large as the rest of
   the card, the rain amounts ended in dots, and the lows stood larger than the highs. Where a large number had grown
@@ -1745,7 +1745,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 
 ## 0.4.69 (firmware 0.42.0)
 
-- **Humidifiers and dehumidifiers as tiles** ([#128](https://github.com/MaxGramser/homeassistant_espscreen/issues/128)).
+- **Humidifiers and dehumidifiers as tiles** ([#128](https://github.com/aimwaffel/homeassistant_espscreen/issues/128)).
   A `humidifier` entity is now in the library, a dehumidifier on a smart plug with Home Assistant's Generic hygrostat
   too. It works like a thermostat in percent, with Home Assistant's own words, icons and colour:
   - The tile says what it is doing and the humidity it measures ("Drying · 68%", "Humidifying · 38%", "Off · 52%"). When
@@ -1788,7 +1788,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 ## 0.4.67 (firmware 0.40.0)
 
 - **A live camera tile keeps refreshing on a dimmed screen**
-  ([#161](https://github.com/MaxGramser/homeassistant_espscreen/issues/161)). When Auto standby dimmed a screen and the
+  ([#161](https://github.com/aimwaffel/homeassistant_espscreen/issues/161)). When Auto standby dimmed a screen and the
   screensaver had nothing to show (say only a music player is chosen and nothing plays), the dimmed tiles stayed on the
   glass, but their camera pictures stopped loading: the picture stood still and the camera looked broken. Now the
   pictures on the tiles keep loading as long as the tiles are seen: in standby without a screensaver over them, at a
@@ -1803,7 +1803,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 
 ## 0.4.66 (firmware 0.39.1 for tab5)
 
-- **Wi-Fi on the M5Stack Tab5 after a cold start** ([#150](https://github.com/MaxGramser/homeassistant_espscreen/pull/150)).
+- **Wi-Fi on the M5Stack Tab5 after a cold start** ([#150](https://github.com/aimwaffel/homeassistant_espscreen/pull/150)).
   The Tab5's Wi-Fi is an ESP32-C6 beside the ESP32-P4, and it gets its power from an output of the board's second I/O
   expander (0x44). The firmware never switched that output on, so the C6 only had power when an earlier firmware had
   left it on, and after the battery was off the screen stopped at "esp_wifi_init failed: ESP_FAIL". The firmware now
@@ -1816,7 +1816,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 ## 0.4.65 (firmware 0.39.0)
 
 - **A build on a machine with little memory finishes instead of being killed**
-  ([#162](https://github.com/MaxGramser/homeassistant_espscreen/issues/162)). Compiling a screen's firmware takes well
+  ([#162](https://github.com/aimwaffel/homeassistant_espscreen/issues/162)). Compiling a screen's firmware takes well
   over a gigabyte for its largest file, and on a Raspberry Pi or a small virtual machine with Home Assistant beside it
   that is more than is free: Linux stopped a compiler ("Killed signal terminated program cc1plus") and the build failed
   with nothing wrong in the code. Now the app reads how much memory is free before a build and runs only as many
@@ -1834,14 +1834,14 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 
 ## 0.4.64 (firmware 0.39.0)
 
-- **New board: the M5Stack Tab5** ([#79](https://github.com/MaxGramser/homeassistant_espscreen/issues/79), PR
-  [#150](https://github.com/MaxGramser/homeassistant_espscreen/pull/150)), the 5-inch 1280 x 720 tablet with an ESP32-P4,
+- **New board: the M5Stack Tab5** ([#79](https://github.com/aimwaffel/homeassistant_espscreen/issues/79), PR
+  [#150](https://github.com/aimwaffel/homeassistant_espscreen/pull/150)), the 5-inch 1280 x 720 tablet with an ESP32-P4,
   in its ST7121 variant (the factory log says "Detected ST7121 touch controller"). Three rows of three tiles, or four
   rows when you choose that in New screen, camera tiles and pictures, the Wi-Fi hotspot with its QR code, and the
   battery's voltage and level as sensors in Home Assistant. Other Tab5 variants are not covered yet: check the factory
   log first ([docs/TAB5.md](docs/TAB5.md)). It needs ESPHome 2026.7 or newer, which the app has. Thanks to
   @Heronimonimo, who built and tested it on his own Tab5.
-- **The Waveshare 4B dims over the whole range** ([#158](https://github.com/MaxGramser/homeassistant_espscreen/issues/158)).
+- **The Waveshare 4B dims over the whole range** ([#158](https://github.com/aimwaffel/homeassistant_espscreen/issues/158)).
   Everything under about 74 % brightness was dark, so night and standby brightness turned the screen off instead of
   dimming it. On this board GPIO4 is not a switch for the LEDs but the analog dim input of their driver (an AP3032),
   behind a filter, and the driver stops altogether once that level passes about 1.78 V. At the 5 kHz it ran (as
@@ -1849,10 +1849,10 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
   runs at 300 kHz, the dimmest step stays just inside the range where the driver runs steadily, a brightness of 0 is
   still dark, and the light no longer applies ESPHome's gamma, which pressed everything under 30 % onto the dimmest step.
   Thanks to @EythorE for the schematic reading and the measurements on a real panel.
-- **A diabetes icon** for a tile or the top bar ([#156](https://github.com/MaxGramser/homeassistant_espscreen/issues/156),
-  PR [#160](https://github.com/MaxGramser/homeassistant_espscreen/pull/160)), `mdi:diabetes`, under Other in the icon
+- **A diabetes icon** for a tile or the top bar ([#156](https://github.com/aimwaffel/homeassistant_espscreen/issues/156),
+  PR [#160](https://github.com/aimwaffel/homeassistant_espscreen/pull/160)), `mdi:diabetes`, under Other in the icon
   picker. Thanks to @Heronimonimo.
-- **A power key on the media card, and volume keys** ([#146](https://github.com/MaxGramser/homeassistant_espscreen/issues/146)).
+- **A power key on the media card, and volume keys** ([#146](https://github.com/aimwaffel/homeassistant_espscreen/issues/146)).
   A player that Home Assistant can turn off (a TV, an AV receiver, a speaker with a power switch) has its power key at
   the top right of the card, where every other card keeps its keys, and only then: Spotify and other players that
   cannot be turned off show none. A player whose state Home Assistant only assumes gets both power keys, as in Home
@@ -1874,7 +1874,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 
 ## 0.4.63 (firmware 0.38.0)
 
-- **The starting screen says what it is doing, step by step** ([#130](https://github.com/MaxGramser/homeassistant_espscreen/issues/130)).
+- **The starting screen says what it is doing, step by step** ([#130](https://github.com/aimwaffel/homeassistant_espscreen/issues/130)).
   Connecting to Wi-Fi and the network's name, getting an address, waiting for Home Assistant, waiting for Tessera,
   loading tiles 12/40, preparing pages. Under each step stands what the screen knows of it: the network, its signal in
   dBm and the address, and how long the step has taken once it takes more than a few seconds. Everything comes from
@@ -1927,7 +1927,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 
 ## 0.4.62 (firmware 0.37.0)
 
-- **A tile on a Hue room no longer jumps back after a tap** ([#159](https://github.com/MaxGramser/homeassistant_espscreen/issues/159)).
+- **A tile on a Hue room no longer jumps back after a tap** ([#159](https://github.com/aimwaffel/homeassistant_espscreen/issues/159)).
   Tap a Hue room off and its tile went off, on and off again within a second. The Hue bridge reports the room's lamps
   at once and the room itself about a second later. Each lamp made the app send the room's tile again, still saying
   "on", and the screen took that as the answer to the tap. Now the tile works like the switch on Home Assistant's own
@@ -1943,7 +1943,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 
 ## 0.4.61 (firmware 0.36.0)
 
-- **The memory budget is a warning, no longer a rule** ([#157](https://github.com/MaxGramser/homeassistant_espscreen/issues/157)).
+- **The memory budget is a warning, no longer a rule** ([#157](https://github.com/aimwaffel/homeassistant_espscreen/issues/157)).
   Since 0.4.58 the app refused a layout that needed more memory than the screen said it had for tiles. One CYD measured
   far less room than the screens the budget was worked out on, so even a working layout of 23 tiles, and in the end any
   tile at all, was refused. Now a save always goes through. The meter beside the tile count stays, and adding a tile that
@@ -1957,7 +1957,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 
 ## 0.4.60 (firmware 0.36.0)
 
-- **Every character on your keyboard shows on the screen** ([#147](https://github.com/MaxGramser/homeassistant_espscreen/issues/147)).
+- **Every character on your keyboard shows on the screen** ([#147](https://github.com/aimwaffel/homeassistant_espscreen/issues/147)).
   The screens drew letters in every European language but missed a few plain ones, so an artist called "bbno$" lost its
   dollar sign on the media card. Every text on the screen (card titles, tile names, values, the top bar, the media card)
   now also draws ``# $ * = ^ ~ | ` [ ] { } \`` and `– × © ® ™ ¢ ¥ §`.
@@ -1974,7 +1974,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
 ## 0.4.59 (firmware 0.35.0)
 
 - **Five to eight rows on the 10.1-inch Guition**, thanks to Jeroen Peters
-  ([@Heronimonimo](https://github.com/Heronimonimo), [#151](https://github.com/MaxGramser/homeassistant_espscreen/pull/151),
+  ([@Heronimonimo](https://github.com/Heronimonimo), [#151](https://github.com/aimwaffel/homeassistant_espscreen/pull/151),
   GitHub #125). New screen asks how many rows a page has when you build any of the three JC8012P4A1 variants: five, as
   before, or six, seven or eight, for up to forty tiles on a page instead of twenty-five. The tiles get lower with every
   row, from 23.5 mm high with five rows to 14.0 mm with eight, and every card still fits. A screen you already have
@@ -2237,7 +2237,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
   Home Assistant's own icon for it, and the pill keeps the speakers. Spotify's sources stay speakers, since they are
   the Spotify Connect devices. A screen on older firmware keeps the menu it had.
 - **Credit.** Playing speakers together, a volume per speaker and Spotify on a Sonos follow the media player work of
-  @woozer in [#87](https://github.com/MaxGramser/homeassistant_espscreen/pull/87). Thank you!
+  @woozer in [#87](https://github.com/aimwaffel/homeassistant_espscreen/pull/87). Thank you!
 
 ## 0.4.44 (firmware 0.25.0)
 
@@ -2283,7 +2283,7 @@ A hotfix for 0.4.85: two fixes for screens that broke on firmware 0.53.0, nothin
   library, favourites, an alert camera and a camera full screen while covers load, and on the CYD 47 tiles through
   restarts and resets. The CYD image is 92.9 % of its slot, 25 KB more than firmware 0.23.0.
 - **Credit.** Seeking through a track, the speaker at the top of the card and the cover-led player follow the media
-  player work of @woozer in [#87](https://github.com/MaxGramser/homeassistant_espscreen/pull/87). Thank you!
+  player work of @woozer in [#87](https://github.com/aimwaffel/homeassistant_espscreen/pull/87). Thank you!
 
 ## 0.4.41 (firmware 0.23.0)
 
@@ -2740,8 +2740,8 @@ thanks @woozer).
   browser, with the same editor and the same preview.
 - How it works: the shared firmware and LVGL are compiled to WebAssembly and ship with the add-on, fed the same packets
   a screen gets. Built by [@woozer](https://github.com/woozer) in
-  [#74](https://github.com/MaxGramser/homeassistant_espscreen/pull/74) (virtual screens and the browser firmware) and
-  [#81](https://github.com/MaxGramser/homeassistant_espscreen/pull/81) (album art and live updates); this release
+  [#74](https://github.com/aimwaffel/homeassistant_espscreen/pull/74) (virtual screens and the browser firmware) and
+  [#81](https://github.com/aimwaffel/homeassistant_espscreen/pull/81) (album art and live updates); this release
   brings it up to firmware 0.11.0 (the Tessera logo in the top bar now shows in the preview too), onto the home page and
   into Preview, and in Hungarian.
 - New firmware number for every board, but nothing changes on a screen: the firmware's files were only rearranged so the
@@ -2788,7 +2788,7 @@ The home button in the top bar is the Tessera logo, and the starting screen says
 ESP Screens speaks Hungarian (GitHub #69, thanks @webguruadam).
 
 - **Magyar.** The screens, the editor and the app's messages in Hungarian, translated by hand by
-  [@webguruadam](https://github.com/webguruadam) in [#69](https://github.com/MaxGramser/homeassistant_espscreen/pull/69):
+  [@webguruadam](https://github.com/webguruadam) in [#69](https://github.com/aimwaffel/homeassistant_espscreen/pull/69):
   all texts, with the terms of Home Assistant's own Hungarian and the calendar and numbers as Hungary writes them
   (`szept. 27., V`, `12 345,6`). The words for states (on, off, heating, the weather) are Home Assistant's own, and the
   thirteen texts added after the pull request was made (automation tiles, the bedside clock, reporting a problem) were
@@ -2827,7 +2827,7 @@ Safer album covers (GitHub #77, thanks @EmanueleBenedettini).
   such as a camera's proxy or a path that walks out of the player's proxy, is refused. Until now a media player whose
   state named such an address could have the app fetch it with the token. Contributed by
   [@EmanueleBenedettini](https://github.com/EmanueleBenedettini) in
-  [#77](https://github.com/MaxGramser/homeassistant_espscreen/pull/77).
+  [#77](https://github.com/aimwaffel/homeassistant_espscreen/pull/77).
 - **Covers come through Home Assistant.** A player whose picture lies on the internet or on a server in the house
   (Cast, HEOS or WiiM, for example) hands out Home Assistant's proxy beside the picture's own address, and the app now
   takes the proxy: Home Assistant fetches the picture itself, and the app only talks to Home Assistant. A universal

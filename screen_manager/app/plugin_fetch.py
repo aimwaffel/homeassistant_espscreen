@@ -397,7 +397,7 @@ class PublicResolver:
 
 # Who asks, with a way to reach the project: services such as planespotters.net refuse a server's request without a
 # contact URL in its User-Agent.
-USER_AGENT = 'Tessera (+https://github.com/MaxGramser/homeassistant_espscreen)'
+USER_AGENT = 'Tessera (+https://github.com/aimwaffel/homeassistant_espscreen)'
 
 
 class Fetcher:

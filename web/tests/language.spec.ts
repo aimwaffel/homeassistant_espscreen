@@ -12,7 +12,7 @@ import { useUiStore } from "../src/stores/ui";
 import { useInventoryStore } from "../src/stores/inventory";
 import { router } from "../src/router";
 
-const GUIDE = "https://github.com/MaxGramser/homeassistant_espscreen/blob/main/docs/TRANSLATING.md";
+const GUIDE = "https://github.com/aimwaffel/homeassistant_espscreen/blob/main/docs/TRANSLATING.md";
 function language(extra: Partial<Languages> = {}): Languages {
   return {
     setting: "auto", effective: "nl", ha: "nl", clock: "auto", clock_effective: "24", numbers: "auto", numbers_effective: "comma",

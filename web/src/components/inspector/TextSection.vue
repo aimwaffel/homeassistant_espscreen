@@ -21,7 +21,7 @@ const TemplateEditor = defineAsyncComponent(() => import("./TemplateEditor.vue")
 const props = defineProps<{ tile: Tile }>();
 const doc = useDocumentStore();
 const scr = useScreenStore();
-const MANUAL = "https://github.com/MaxGramser/homeassistant_espscreen/blob/main/docs/TEXT_TILE.md#writing-a-template";
+const MANUAL = "https://github.com/aimwaffel/homeassistant_espscreen/blob/main/docs/TEXT_TILE.md#writing-a-template";
 const editor = ref<{ insert(text: string): void } | null>(null);
 const template = computed(() => (props.tile.options?.template as string | undefined) ?? "");
 function write(text: string) { setTileOption(props.tile, "template", text.trim() ? text : undefined); }

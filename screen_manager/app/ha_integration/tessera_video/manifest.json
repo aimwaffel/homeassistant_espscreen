@@ -4,7 +4,7 @@
   "codeowners": ["@MaxGramser"],
   "config_flow": true,
   "dependencies": ["esphome", "ffmpeg"],
-  "documentation": "https://github.com/MaxGramser/homeassistant_espscreen/blob/main/docs/CAMERA.md",
+  "documentation": "https://github.com/aimwaffel/homeassistant_espscreen/blob/main/docs/CAMERA.md",
   "integration_type": "device",
   "iot_class": "local_push",
   "requirements": [],

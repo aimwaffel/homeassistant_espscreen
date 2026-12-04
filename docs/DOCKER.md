@@ -6,7 +6,7 @@ the ESPHome CLI included. On Home Assistant OS, follow the
 [normal installation](../README.md#installing-from-home-assistant) instead.
 
 This route is new. If something doesn't work on your setup, please
-[open an issue](https://github.com/MaxGramser/homeassistant_espscreen/issues).
+[open an issue](https://github.com/aimwaffel/homeassistant_espscreen/issues).
 
 ## What you need
 
@@ -15,7 +15,7 @@ This route is new. If something doesn't work on your setup, please
   is usual with Docker Desktop on Windows or macOS, works too: see
   [Home Assistant on a bridge network](#home-assistant-on-a-bridge-network).
 - Docker with Compose on the same host. Compose pulls a ready image from the GitHub Container Registry
-  (`ghcr.io/maxgramser/homeassistant_espscreen`, for amd64 and arm64), so no `git` is needed, which also makes
+  (`ghcr.io/aimwaffel/homeassistant_espscreen`, for amd64 and arm64), so no `git` is needed, which also makes
   it work in Synology Container Manager.
 - The ESPHome integration in Home Assistant, which Tessera adds every screen to by itself. ESPHome Device Builder
   is optional: the ESPHome CLI is already in this image.
@@ -168,7 +168,7 @@ After an update, Tessera shows per screen whether newer firmware is available, a
 ## Testing dev
 
 To try what comes with the next release, use the image GitHub builds from the `dev` branch,
-`ghcr.io/maxgramser/homeassistant_espscreen:dev`. It is the dev app that Home Assistant installs from the repository
+`ghcr.io/aimwaffel/homeassistant_espscreen:dev`. It is the dev app that Home Assistant installs from the repository
 URL with `#dev` ([RELEASING.md, "Testing dev"](RELEASING.md#testing-dev)):
 
 - its screens build from dev: when it starts, it points every screen's YAML in the ESPHome folder at dev (`ref: dev`
@@ -179,7 +179,7 @@ URL with `#dev` ([RELEASING.md, "Testing dev"](RELEASING.md#testing-dev)):
 In `compose.yaml`, change two lines, then run `docker compose pull` and `docker compose up -d`:
 
 ```yaml
-    image: ghcr.io/maxgramser/homeassistant_espscreen:dev
+    image: ghcr.io/aimwaffel/homeassistant_espscreen:dev
 ```
 
 ```yaml
