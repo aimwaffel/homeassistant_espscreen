@@ -49,6 +49,7 @@ substitutions:
 esp32:
   board: esp32-c5-devkitc-1
   variant: esp32c5
+  flash_size: 16MB
 
 psram:
   mode: quad
