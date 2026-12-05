@@ -2174,7 +2174,7 @@
    "watch_value": 22
   },
   "height": 240,
-  "hotspot": false,
+  "hotspot": true,
   "icon_bpp": 2,
   "inks": 0,
   "label_weight": 500,
@@ -2182,7 +2182,19 @@
   "max_bar_items": 6,
   "max_pages": 8,
   "max_tiles": 64,
-  "modules": [],
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "doorbell",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections"
+  ],
   "orientations": {
    "landscape": {
     "columns": 2,
@@ -2215,7 +2227,7 @@
     "width": 240
    }
   },
-  "own_icons": false,
+  "own_icons": true,
   "rows": 3,
   "section": {
    "band": 22,
@@ -2233,7 +2245,7 @@
    "tile_pad": 8,
    "top": 37
   },
-  "tier": "lite",
+  "tier": "full",
   "wide_slots": true,
   "width": 320
  },
@@ -7577,7 +7589,7 @@
    "watch_value": 22
   },
   "height": 240,
-  "hotspot": false,
+  "hotspot": true,
   "icon_bpp": 2,
   "inks": 0,
   "label_weight": 500,
@@ -7585,7 +7597,19 @@
   "max_bar_items": 6,
   "max_pages": 8,
   "max_tiles": 64,
-  "modules": [],
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "doorbell",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections"
+  ],
   "orientations": {
    "landscape": {
     "columns": 2,
@@ -7618,7 +7642,7 @@
     "width": 240
    }
   },
-  "own_icons": false,
+  "own_icons": true,
   "rows": 3,
   "section": {
    "band": 22,
@@ -7636,7 +7660,7 @@
    "tile_pad": 8,
    "top": 37
   },
-  "tier": "lite",
+  "tier": "full",
   "wide_slots": true,
   "width": 320
  },
@@ -9815,7 +9839,7 @@
    "watch_value": 22
   },
   "height": 240,
-  "hotspot": false,
+  "hotspot": true,
   "icon_bpp": 2,
   "inks": 0,
   "label_weight": 500,
@@ -9823,7 +9847,19 @@
   "max_bar_items": 6,
   "max_pages": 8,
   "max_tiles": 64,
-  "modules": [],
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "doorbell",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections"
+  ],
   "orientations": {
    "landscape": {
     "columns": 2,
@@ -9856,7 +9892,7 @@
     "width": 240
    }
   },
-  "own_icons": false,
+  "own_icons": true,
   "rows": 3,
   "section": {
    "band": 22,
@@ -9874,7 +9910,7 @@
    "tile_pad": 8,
    "top": 37
   },
-  "tier": "lite",
+  "tier": "full",
   "wide_slots": true,
   "width": 320
  },

@@ -45,6 +45,7 @@ substitutions:
   TOUCH_CAL_X_MAX: "3860"
   TOUCH_CAL_Y_MIN: "340"
   TOUCH_CAL_Y_MAX: "3860"
+  FLASH_SIZE: "16MB"
 
 esp32:
   board: esp32-c5-devkitc-1
